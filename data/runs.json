@@ -1,0 +1,20 @@
+{
+ "runs": [
+  {
+   "added": 0,
+   "checked": 0,
+   "date": "2026-12-11",
+   "errors": 1,
+   "fatal": "HTTP 403: {\"Error\":{\"Message\":\"Your Request was Forbidden\"}}",
+   "finished": "2026-12-11T11:00:30+09:00",
+   "missing": 0,
+   "notes": [],
+   "recorded": 0,
+   "requests": 1,
+   "retired": 0,
+   "revived": 0,
+   "skipped_for_time": 0,
+   "started": "2026-12-11T11:00:29+09:00"
+  }
+ ]
+}
