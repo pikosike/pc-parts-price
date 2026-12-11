@@ -102,6 +102,7 @@ python -m nedan demo
 
   `where` で使える項目：`cpu`（例 "Ryzen 5 9600X"）、`gpu`（例 "RTX 5060"）、`chipset`（例 "B650"）、`board_form`、`ddr`、`sodimm`、`interface`（"NVMe"／"SATA"）、`capacity_gb`（1TB＝1000）、`modules`、`vram_gb`、`watts`、`grade`（"Gold" など）。`[ ]` で並べると「どれか1つに一致」です。数字の下限・上限は `min = { watts = 650 }` のように書きます。
   書き間違いがあると、自動実行が止まってエラーの内容がメールで届きます。
+  `query` には商品名に実際に書かれている言葉を使ってください。「グラボ」のような略語は商品名にほとんど出てこないため、検索結果が数件まで減ります（例：「グラボ RTX 5060」ではなく「GeForce RTX 5060 8GB」）。
 - **容量単価ランキングを作るカテゴリ**：`[[categories]]` に `unit = "TB"`（または `"GB"`）を書きます。
 
 検索語を変えたときは、先に `python -m nedan preview --category ssd` で、どんな商品が拾われるかを確認すると安心です。構成を変えたときは `python -m nedan demo` で見た目を確かめられます。

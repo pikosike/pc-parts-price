@@ -60,9 +60,10 @@ unit = "GB"
 slug = "gpu"
 name = "グラフィックボード"
 description = "GeForce・Radeon などのグラフィックボード。新製品の発売前後で値動きが大きくなりがちです。"
-queries = ["グラフィックボード GeForce RTX", "グラフィックボード Radeon RX", "グラボ RTX 5060", "グラボ RTX 5070"]
+# 「グラボ」は商品名にほとんど使われず、検索結果が数件まで減るので検索語に入れない
+queries = ["グラフィックボード GeForce RTX", "グラフィックボード Radeon RX", "GeForce RTX 5060 8GB", "GeForce RTX 5070"]
 price_from = 15000
-exclude_words = ["中古", "ブラケット", "ステー", "ライザー", "ホルダー", "サポート", "ケーブル", "水冷ブロック", "ジャンク", "ノートPC", "搭載PC", "搭載ゲーミングPC"]
+exclude_words = ["中古", "ブラケット", "ステー", "ライザー", "ホルダー", "サポート", "ケーブル", "水冷ブロック", "ジャンク", "ノートPC", "搭載PC", "搭載ゲーミングPC", "デスクトップパソコン", "ゲーミングパソコン", "ノートパソコン", "ゲーミングデスクトップ", "ゲーミングノート"]
 max_products = 80
 
 [[categories]]
@@ -71,7 +72,7 @@ name = "CPU"
 description = "Ryzen・Core シリーズのリテール版（BOX）CPU。"
 queries = ["Ryzen CPU BOX", "Core Ultra CPU BOX", "Intel Core i5 BOX", "Intel Core i7 BOX"]
 price_from = 8000
-exclude_words = ["中古", "クーラー単体", "グリス", "マザーボードセット", "セット品", "ジャンク", "殻割り", "ノートPC", "搭載PC", "搭載ゲーミングPC"]
+exclude_words = ["中古", "クーラー単体", "グリス", "マザーボードセット", "セット品", "ジャンク", "殻割り", "ノートPC", "搭載PC", "搭載ゲーミングPC", "デスクトップパソコン", "ゲーミングパソコン", "ノートパソコン", "ゲーミングデスクトップ", "ゲーミングノート"]
 max_products = 70
 
 [[categories]]
@@ -134,7 +135,7 @@ description = "フルHDで人気ゲームを遊ぶための、いちばん選ば
 role = "CPU"
 category = "cpu"
 where = { cpu = ["Ryzen 5 9600X", "Ryzen 5 9600"] }
-query = "Ryzen 5 9600X BOX"
+query = "Ryzen 5 9600"
 
 [[builds.parts]]
 role = "マザーボード"
@@ -158,7 +159,7 @@ query = "NVMe SSD 1TB"
 role = "グラフィックボード"
 category = "gpu"
 where = { gpu = "RTX 5060" }
-query = "グラボ RTX 5060"
+query = "GeForce RTX 5060 8GB"
 
 [[builds.parts]]
 role = "電源"
@@ -200,7 +201,7 @@ query = "NVMe SSD 1TB"
 role = "グラフィックボード"
 category = "gpu"
 where = { gpu = "RTX 5060" }
-query = "グラボ RTX 5060"
+query = "GeForce RTX 5060 8GB"
 
 [[builds.parts]]
 role = "電源"
@@ -218,7 +219,7 @@ description = "WQHD（2560×1440）の高画質や高リフレッシュレート
 role = "CPU"
 category = "cpu"
 where = { cpu = "Ryzen 7 9800X3D" }
-query = "Ryzen 7 9800X3D BOX"
+query = "Ryzen 7 9800X3D"
 
 [[builds.parts]]
 role = "マザーボード"
@@ -242,7 +243,7 @@ query = "NVMe SSD 2TB"
 role = "グラフィックボード"
 category = "gpu"
 where = { gpu = "RTX 5070 Ti" }
-query = "グラボ RTX 5070 Ti"
+query = "GeForce RTX 5070 Ti"
 
 [[builds.parts]]
 role = "電源"

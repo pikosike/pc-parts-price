@@ -60,6 +60,18 @@ class ParseCpuGpuBoardPsuTest(unittest.TestCase):
         self.assertEqual(parse("ZOTAC RTX 5060 Twin Edge 8GB")["gpu"], "RTX 5060")  # 「Twin」の Ti ではない
         self.assertEqual(parse("SAPPHIRE PULSE Radeon RX 9060 XT 16GB GDDR6")["gpu"], "RX 9060 XT")
 
+    def test_complete_pcs_and_bundles_are_not_parts(self):
+        # 実際に検索結果に混ざっていた完成品のパソコン（2026年12月）
+        self.assertEqual(parse("ゲーミングデスクトップパソコン G TUNE(RTX 5060) Core i7-14700F 16GB 1TB SSD"), {})
+        self.assertEqual(parse("GIGABYTE GAMING A18 PRO DXJG3JPBC4JH (Core7, 16Gx2, 1TB, RTX 5070 Ti)"), {})
+        self.assertEqual(parse("ゲーミングPC G-GEAR GE7A-L261BPH/CP9 Ryzen7 9800X3D /RTX5080 /64GBメモリ"), {})
+        bundle = parse("MICRO CENTER AMD Ryzen 5 9600X CPUプロセッサー GIGABYTE B850 ゲーミングWiFiマザーボード")
+        self.assertNotIn("cpu", bundle)
+        self.assertEqual(bundle["chipset"], "B850")
+        # 部品そのものは今までどおり読み取れる
+        self.assertEqual(parse("AMD Ryzen 5 9600 Box クーラー付き 100-100000718BOX")["cpu"], "Ryzen 5 9600")
+        self.assertEqual(parse("PNY GeFORCE RTX 5070 Ti 16GB Overclocked")["gpu"], "RTX 5070 Ti")
+
     def test_motherboards(self):
         self.assertEqual(parse("GIGABYTE B650M D3HP AM5"), {"chipset": "B650", "board_form": "MicroATX"})
         self.assertEqual(parse("MSI MAG X870E TOMAHAWK WIFI ATX")["chipset"], "X870E")

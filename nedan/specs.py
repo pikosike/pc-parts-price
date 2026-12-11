@@ -49,6 +49,8 @@ _NVIDIA = re.compile(r"(RTX|GTX)\s*-?\s*(\d{4})(?:\s*(TI)(?![A-Z]))?(?:\s*(SUPER
 _RADEON = re.compile(r"(?<![A-Z])RX\s*-?\s*(\d{4})(?:\s*(XTX|XT|GRE)(?![A-Z]))?")
 _ARC = re.compile(r"(?<![A-Z])ARC\s*([AB]\d{3})(?![0-9])")
 _VRAM_GB = {4, 6, 8, 10, 12, 16, 20, 24, 32}
+# グラボのVRAMは32GBまで。これ以上の容量が書かれた「CPU・グラボ入りの商品」は完成品のパソコン
+_PC_STORAGE_MIN_GB = 256
 
 # ---- マザーボード -----------------------------------------------------------
 _CHIPSETS = {
@@ -155,9 +157,15 @@ def parse(name: str) -> dict:
         spec["ddr"] = ddr
         spec["sodimm"] = any(w in s for w in ("SO-DIMM", "SODIMM", "SO DIMM", "ノート"))
 
-    cpu = _cpu(s)
-    gpu = None if cpu else _gpu(s)
-    chip = None if (cpu or gpu) else _chipset(s)
+    cpu, gpu = _cpu(s), _gpu(s)
+    # 完成品のパソコン（CPUとグラボが並ぶ、またはSSDなどの大きな容量が書かれている）は部品ではない
+    if (cpu and gpu) or ((cpu or gpu) and max(_sizes(s), default=0) >= _PC_STORAGE_MIN_GB):
+        return {}
+    chip = None if gpu else _chipset(s)
+    if cpu and chip and "マザーボード" in s:
+        cpu = None  # CPUとマザーボードのセット品、またはCPU名を書いたマザーボード
+    elif cpu:
+        chip = None
 
     if cpu:
         spec["cpu"] = cpu
