@@ -1,0 +1,23 @@
+# 生成物（GitHub Actions が毎回作り直す）
+dist/
+dist-demo/
+demo-data/
+
+# 別のサイト（独立した非公開リポジトリで管理する。このリポジトリには入れない）
+/manga-sale/
+# ポータブル電源のサイト（独立した公開リポジトリで管理する）
+/power-station/
+# お米のサイト（独立した公開リポジトリで管理する）
+/rice/
+
+# 秘密の値（APIキーなど）。絶対に公開しない
+.env
+.claude/settings.local.json
+
+# Python
+__pycache__/
+*.pyc
+
+# その他
+*.tmp
+.playwright-mcp/

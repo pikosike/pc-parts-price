@@ -1,0 +1,252 @@
+# ねだんログ 設定ファイル
+#
+# ・ここに書くのは「公開されても困らない設定」だけです。
+# ・APIキーやアフィリエイトIDは GitHub の Secrets（ローカルでは .env）に入れます。
+# ・カテゴリを増やす／変えるときは [[categories]] を追加・編集するだけで、次回の自動実行から反映されます。
+
+[site]
+name = "PCパーツ価格ログ"
+tagline = "自作PCの定番構成がいま総額いくらで組めるかと、SSD・メモリなどの容量単価（1TBあたりの価格）を、通販最安値から毎日記録しています。"
+# 公開URL。GitHub Actions では自動で入るので空のままでOK（独自ドメインを使うときだけ記入）
+url = ""
+# サイトの運営者表記
+operator = "PCパーツ価格ログ運営"
+# 問い合わせ先URL（GitHub の Issues ページや問い合わせフォームのURL）。空なら表示しません
+contact_url = ""
+
+[tracking]
+max_products = 600              # 追跡する商品数の上限（1商品につき1日1回APIを呼ぶ）
+new_products_per_run = 80       # 1回の実行で新しく追加する商品数の上限（約8日で上限の600件に届く）
+request_interval_sec = 1.1      # APIの利用制限（1秒に1回）を守るための間隔
+offers_per_query = 30           # 1商品あたりに取得するショップ数
+discover_results = 50           # 新商品探しで1回に取得する件数
+index_min_days = 7              # 記録がこの日数たまるまで検索エンジンに載せない（中身の薄いページを避けるため）
+retire_after_missing_days = 30  # 在庫が見つからない日がこれだけ続いたら追跡を休止（その後は週1回だけ再確認）
+
+# 自動で付いた商品名を直したいときは JANコード = "正しい名前" を書きます
+[names]
+# "4582353000000" = "メーカー名 型番 容量"
+
+# ---------------------------------------------------------------------------
+# 追跡するカテゴリ
+#   queries       : この言葉で Yahoo!ショッピングを検索し、人気の商品を自動で追加します
+#   price_from/to : この範囲外の価格の商品は追加しません（付属品の混入を防ぐ）
+#   exclude_words : 商品名にこの言葉を含むものは除外します
+#   max_products  : このカテゴリで追跡する商品数の上限
+#   unit          : 書くと容量単価ランキングのページを作ります（"TB"＝1TBあたり、"GB"＝1GBあたり）
+# ---------------------------------------------------------------------------
+
+[[categories]]
+slug = "ssd"
+name = "SSD"
+description = "M.2 NVMe・2.5インチSATAの内蔵SSD。容量あたりの単価が日によって動きやすいパーツです。"
+queries = ["NVMe SSD 1TB", "NVMe SSD 2TB", "NVMe SSD 4TB", "SSD 2.5インチ SATA"]
+price_from = 3000
+exclude_words = ["中古", "ケース", "エンクロージャ", "ヒートシンク", "変換", "アダプタ", "ケーブル", "スタンド", "外付け", "ポータブル"]
+max_products = 80
+unit = "TB"
+
+[[categories]]
+slug = "memory"
+name = "メモリ"
+description = "デスクトップ用・ノート用（SO-DIMM）のDDR5／DDR4メモリ。需給で価格が大きく動くことがあります。"
+queries = ["DDR5 メモリ デスクトップ", "DDR5 SO-DIMM", "DDR4 メモリ デスクトップ 16GB", "DDR4 SO-DIMM 16GB"]
+price_from = 2000
+exclude_words = ["中古", "microSD", "SDカード", "USBメモリ", "メモリーカード", "ヒートシンク", "冷却", "ファン"]
+max_products = 80
+unit = "GB"
+
+[[categories]]
+slug = "gpu"
+name = "グラフィックボード"
+description = "GeForce・Radeon などのグラフィックボード。新製品の発売前後で値動きが大きくなりがちです。"
+queries = ["グラフィックボード GeForce RTX", "グラフィックボード Radeon RX", "グラボ RTX 5060", "グラボ RTX 5070"]
+price_from = 15000
+exclude_words = ["中古", "ブラケット", "ステー", "ライザー", "ホルダー", "サポート", "ケーブル", "水冷ブロック", "ジャンク", "ノートPC", "搭載PC", "搭載ゲーミングPC"]
+max_products = 80
+
+[[categories]]
+slug = "cpu"
+name = "CPU"
+description = "Ryzen・Core シリーズのリテール版（BOX）CPU。"
+queries = ["Ryzen CPU BOX", "Core Ultra CPU BOX", "Intel Core i5 BOX", "Intel Core i7 BOX"]
+price_from = 8000
+exclude_words = ["中古", "クーラー単体", "グリス", "マザーボードセット", "セット品", "ジャンク", "殻割り", "ノートPC", "搭載PC", "搭載ゲーミングPC"]
+max_products = 70
+
+[[categories]]
+slug = "motherboard"
+name = "マザーボード"
+description = "AMD・Intel 向けのマザーボード。チップセットごとに価格帯が分かれます。"
+queries = ["マザーボード B850", "マザーボード X870", "マザーボード B860", "マザーボード Z890", "マザーボード B650"]
+price_from = 8000
+exclude_words = ["中古", "CPUセット", "セット品", "ジャンク", "バックパネル", "I/Oシールド"]
+max_products = 70
+
+[[categories]]
+slug = "psu"
+name = "電源ユニット"
+description = "ATX電源ユニット。容量（W数）と80PLUS認証で価格帯が変わります。"
+queries = ["ATX電源 850W", "ATX電源 750W 80PLUS GOLD", "ATX電源 1000W", "ATX電源 650W"]
+price_from = 6000
+exclude_words = ["中古", "延長ケーブル", "スリーブケーブル", "テスター", "変換", "ジャンク"]
+max_products = 70
+
+[[categories]]
+slug = "hdd"
+name = "内蔵HDD"
+description = "3.5インチの内蔵ハードディスク。NAS向け・監視向けなど用途別のモデルがあります。"
+queries = ["内蔵HDD 3.5インチ 8TB", "内蔵HDD 4TB NAS", "ハードディスク 3.5インチ 12TB", "内蔵HDD 16TB"]
+price_from = 6000
+exclude_words = ["中古", "ケース", "外付け", "スタンド", "リファビッシュ", "再生品", "整備品", "ジャンク"]
+max_products = 70
+unit = "TB"
+
+[[categories]]
+slug = "microsd"
+name = "microSDカード"
+description = "スマホ・ゲーム機・カメラ向けの microSDXC カード。"
+queries = ["microSDXC 256GB", "microSDXC 512GB", "microSDXC 1TB", "microSDXC 128GB"]
+price_from = 1000
+exclude_words = ["中古", "カードリーダー", "ケース", "アダプタのみ", "ジャンク"]
+max_products = 80
+unit = "GB"
+
+# ---------------------------------------------------------------------------
+# 自作PCの構成（総額トラッカー）
+#   パーツ（[[builds.parts]]）ごとに、条件に合う商品のうちその日いちばん安いものを選んで合計します。
+#   role     : パーツの名前（表示用）
+#   category : どのカテゴリの商品から選ぶか（上の [[categories]] の slug）
+#   where    : 商品名から自動で読み取った仕様の条件。[ ] で並べると「どれか1つに一致」
+#              使える項目：cpu, gpu, chipset, board_form, ddr, sodimm, interface,
+#                          capacity_gb, modules, vram_gb, watts, grade
+#   min, max : 数字の条件の下限・上限（例：min = { watts = 650 }）
+#   query    : 条件に合う商品が3件に満たないとき、この言葉で探して自動で追加します
+#   構成を足したり条件を変えたりしたら、python -m nedan demo で見た目を確かめられます
+# ---------------------------------------------------------------------------
+
+[[builds]]
+slug = "gaming-rtx5060"
+name = "フルHDゲーミングPC（Ryzen 5 9600X＋RTX 5060）"
+description = "フルHDで人気ゲームを遊ぶための、いちばん選ばれている価格帯の構成です（AM5・DDR5メモリ32GB）。"
+
+[[builds.parts]]
+role = "CPU"
+category = "cpu"
+where = { cpu = ["Ryzen 5 9600X", "Ryzen 5 9600"] }
+query = "Ryzen 5 9600X BOX"
+
+[[builds.parts]]
+role = "マザーボード"
+category = "motherboard"
+where = { chipset = ["B650", "B850"] }
+query = "マザーボード B650M"
+
+[[builds.parts]]
+role = "メモリ"
+category = "memory"
+where = { ddr = "DDR5", sodimm = false, capacity_gb = 32, modules = 2 }
+query = "DDR5 メモリ 32GB 16GB×2 デスクトップ"
+
+[[builds.parts]]
+role = "SSD"
+category = "ssd"
+where = { interface = "NVMe", capacity_gb = 1000 }
+query = "NVMe SSD 1TB"
+
+[[builds.parts]]
+role = "グラフィックボード"
+category = "gpu"
+where = { gpu = "RTX 5060" }
+query = "グラボ RTX 5060"
+
+[[builds.parts]]
+role = "電源"
+category = "psu"
+where = { grade = ["Bronze", "Silver", "Gold", "Platinum", "Titanium"] }
+min = { watts = 650 }
+query = "ATX電源 650W 80PLUS"
+
+[[builds]]
+slug = "budget-am4-ddr4"
+name = "DDR4で抑えるゲーミングPC（Ryzen 5 5600＋RTX 5060）"
+description = "メモリ高騰の影響を抑えるため、DDR4メモリが使えるAM4で組む構成です。上のDDR5構成との差額が、AM4を選ぶと浮く金額の目安になります。"
+
+[[builds.parts]]
+role = "CPU"
+category = "cpu"
+where = { cpu = ["Ryzen 5 5600", "Ryzen 5 5600X"] }
+query = "Ryzen 5 5600 BOX"
+
+[[builds.parts]]
+role = "マザーボード"
+category = "motherboard"
+where = { chipset = ["B550", "A520"] }
+query = "マザーボード B550M"
+
+[[builds.parts]]
+role = "メモリ"
+category = "memory"
+where = { ddr = "DDR4", sodimm = false, capacity_gb = 32, modules = 2 }
+query = "DDR4 メモリ 32GB 16GB×2 デスクトップ"
+
+[[builds.parts]]
+role = "SSD"
+category = "ssd"
+where = { interface = "NVMe", capacity_gb = 1000 }
+query = "NVMe SSD 1TB"
+
+[[builds.parts]]
+role = "グラフィックボード"
+category = "gpu"
+where = { gpu = "RTX 5060" }
+query = "グラボ RTX 5060"
+
+[[builds.parts]]
+role = "電源"
+category = "psu"
+where = { grade = ["Bronze", "Silver", "Gold", "Platinum", "Titanium"] }
+min = { watts = 650 }
+query = "ATX電源 650W 80PLUS"
+
+[[builds]]
+slug = "high-rtx5070ti"
+name = "WQHD・高画質ゲーミングPC（Ryzen 7 9800X3D＋RTX 5070 Ti）"
+description = "WQHD（2560×1440）の高画質や高リフレッシュレートで遊ぶための、上位の構成です（AM5・DDR5メモリ32GB・SSD 2TB）。"
+
+[[builds.parts]]
+role = "CPU"
+category = "cpu"
+where = { cpu = "Ryzen 7 9800X3D" }
+query = "Ryzen 7 9800X3D BOX"
+
+[[builds.parts]]
+role = "マザーボード"
+category = "motherboard"
+where = { chipset = ["B850", "X870"] }
+query = "マザーボード B850"
+
+[[builds.parts]]
+role = "メモリ"
+category = "memory"
+where = { ddr = "DDR5", sodimm = false, capacity_gb = 32, modules = 2 }
+query = "DDR5 メモリ 32GB 16GB×2 デスクトップ"
+
+[[builds.parts]]
+role = "SSD"
+category = "ssd"
+where = { interface = "NVMe", capacity_gb = 2000 }
+query = "NVMe SSD 2TB"
+
+[[builds.parts]]
+role = "グラフィックボード"
+category = "gpu"
+where = { gpu = "RTX 5070 Ti" }
+query = "グラボ RTX 5070 Ti"
+
+[[builds.parts]]
+role = "電源"
+category = "psu"
+where = { grade = ["Gold", "Platinum", "Titanium"] }
+min = { watts = 850 }
+query = "ATX電源 850W 80PLUS GOLD"
