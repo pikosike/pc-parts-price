@@ -26,7 +26,7 @@ jobs:
     timeout-minutes: 80
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deploy1.outputs.page_url || steps.deploy2.outputs.page_url || steps.deploy3.outputs.page_url }}
     steps:
       - name: コードを取得
         uses: actions/checkout@v6
@@ -83,8 +83,30 @@ jobs:
         with:
           path: dist
 
+      # GitHub側の一時的な不具合で、公開だけが失敗することがある（例: No artifacts named "github-pages" were found）。
+      # 間をおいて最大2回やり直し、3回とも失敗したときだけジョブを失敗にする。
       - name: GitHub Pages に公開
-        id: deployment
+        id: deploy1
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+
+      - name: 公開に失敗したので1分待つ
+        if: steps.deploy1.outcome == 'failure'
+        run: sleep 60
+
+      - name: GitHub Pages に公開（やり直し1回目）
+        id: deploy2
+        if: steps.deploy1.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+
+      - name: まだ失敗しているので3分待つ
+        if: steps.deploy2.outcome == 'failure'
+        run: sleep 180
+
+      - name: GitHub Pages に公開（やり直し2回目）
+        id: deploy3
+        if: steps.deploy2.outcome == 'failure'
         uses: actions/deploy-pages@v5
 
       - name: 価格の更新に失敗したら知らせる

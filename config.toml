@@ -12,7 +12,7 @@ url = ""
 # サイトの運営者表記
 operator = "PCパーツ価格ログ運営"
 # 問い合わせ先URL（GitHub の Issues ページや問い合わせフォームのURL）。空なら表示しません
-contact_url = ""
+contact_url = "https://github.com/pikosike/pc-parts-price/issues"
 
 [tracking]
 max_products = 600              # 追跡する商品数の上限（1商品につき1日1回APIを呼ぶ）
