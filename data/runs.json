@@ -399,6 +399,22 @@
    "revived": 0,
    "skipped_for_time": 0,
    "started": "2027-01-01T06:52:21+09:00"
+  },
+  {
+   "added": 0,
+   "checked": 600,
+   "date": "2027-01-02",
+   "errors": 0,
+   "fatal": "",
+   "finished": "2027-01-02T07:30:45+09:00",
+   "missing": 27,
+   "notes": [],
+   "recorded": 573,
+   "requests": 664,
+   "retired": 0,
+   "revived": 0,
+   "skipped_for_time": 0,
+   "started": "2027-01-02T06:50:56+09:00"
   }
  ]
 }
